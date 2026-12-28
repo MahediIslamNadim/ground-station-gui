@@ -9,6 +9,11 @@ build/
 venv/
 env/
 
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
 # IDE
 .idea/
 .vscode/
@@ -29,7 +34,8 @@ calibration_*.json
 # Local overrides
 config.local.json
 
-# Test artifacts
+# Test & Lint artifacts
 htmlcov/
 .coverage
 .pytest_cache/
+.ruff_cache/

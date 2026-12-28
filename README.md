@@ -1,13 +1,15 @@
 # NexCore Ground Station
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)]()
-[![Platform](https://img.shields.io/badge/platform-ESP8266-orange)]()
-[![PyPI](https://img.shields.io/badge/pip-install-green)]()
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Platform](https://img.shields.io/badge/platform-ESP8266-orange)
+[![Package](https://img.shields.io/badge/package-pyproject.toml-green)](pyproject.toml)
 
 Professional ground station GUI for ESP8266-based drone flight controllers. Features real-time 3D attitude visualization, MAVLink telemetry, sensor calibration, and flight data logging.
 
 > **Flight Controller Firmware**: [github.com/MahediIslamNadim/drone-flight-controller](https://github.com/MahediIslamNadim/drone-flight-controller)
+
+> **Safety Warning**: Always **remove all propellers** and secure the airframe before connecting the flight controller over USB, running IMU calibration, or sending `ARM` commands.
 
 ## Features
 
@@ -22,21 +24,31 @@ Professional ground station GUI for ESP8266-based drone flight controllers. Feat
 
 ## Installation
 
-### Via pip
-
-```bash
-pip install nexcore-ground-station
-```
-
-### From source
+### From source (editable package)
 
 ```bash
 git clone https://github.com/MahediIslamNadim/ground-station-gui.git
 cd ground-station-gui
+pip install -e .
+```
+
+### Dependencies only
+
+```bash
 pip install -r requirements.txt
 ```
 
 ## Usage
+
+If installed as a package:
+
+```bash
+ground-station
+# or
+python -m nexcore_ground_station
+```
+
+Or run the standalone script directly:
 
 ```bash
 python drone_calibration.py
@@ -44,8 +56,8 @@ python drone_calibration.py
 
 ### Quick Start
 
-1. Connect your ESP8266 flight controller via USB
-2. Launch the ground station: `python drone_calibration.py`
+1. Remove all propellers and connect your ESP8266 flight controller via USB
+2. Launch the ground station (`ground-station` or `python drone_calibration.py`)
 3. Select the serial port from the dropdown and click **CONNECT**
 4. Use **SCAN** to auto-detect the device
 5. Navigate through tabs: 3D View, Graphs, Calibration, Compass
@@ -124,21 +136,42 @@ mav.send(packet)
 | `CALIBRATE` | Run full IMU calibration |
 | `RESET` | Reset calibration offsets |
 | `STATUS` | Display current sensor offsets |
-| `ARM` | Arm motors |
+| `ARM` | Arm motors (ensure propellers are removed on the bench) |
 | `DISARM` | Disarm motors |
 | `HELP` | List all commands |
 
 ## Project Structure
 
 ```
-├── drone_calibration.py       # Main GUI application (GroundStation, MAVLink, SerialConn)
-├── test_ports.py              # Serial port diagnostic tool
-├── requirements.txt           # Python dependencies
-├── pyproject.toml             # Package configuration
-├── CHANGELOG.md               # Version history
-├── LICENSE                    # MIT License
-└── README.md                  # This file
+├── src/nexcore_ground_station/ # Installable package (app, config, exceptions, __main__)
+├── tests/                      # Unit tests (test_config.py, test_mavlink.py, run_all.py)
+├── .github/                    # CI workflows and repository templates
+├── drone_calibration.py        # Main GUI application (GroundStation, MAVLink, SerialConn)
+├── esp8266_mpu6050.ino         # Companion ESP8266 + MPU6050 Arduino sketch
+├── config.json                 # Default runtime configuration
+├── test_ports.py               # Serial port diagnostic tool
+├── requirements.txt            # Python dependencies
+├── pyproject.toml              # Package, CLI entry point, and Ruff configuration
+├── CONTRIBUTING.md             # Contribution guidelines
+├── SECURITY.md                 # Security reporting policy
+├── CHANGELOG.md                # Version history
+├── LICENSE                     # MIT License
+└── README.md                   # This file
 ```
+
+## Development & Testing
+
+```bash
+# Run unit tests
+pytest
+# or
+python tests/run_all.py
+
+# Lint with Ruff
+ruff check .
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [SECURITY.md](SECURITY.md) for security reporting.
 
 ## Dependencies
 
